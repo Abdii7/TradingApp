@@ -1,0 +1,12 @@
+specVersion: "v1beta"
+serviceId: "trading-app-service"
+location: "us-central1"
+schema:
+  source: "./schema"
+  datasource:
+    postgresql:
+      database: "tradingapp"
+      cloudSql:
+        instanceId: "trading-app-instance"
+connectorDirs:
+  - "./connector"

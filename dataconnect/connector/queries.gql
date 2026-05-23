@@ -1,0 +1,62 @@
+query GetUser($id: UUID!) @auth(level: USER_EMAIL_VERIFIED) {
+  user(id: $id) {
+    id
+    email
+    displayName
+    balance
+    createdAt
+  }
+}
+
+query GetStocks @auth(level: PUBLIC) {
+  stocks {
+    id
+    symbol
+    name
+    sector
+    currentPrice
+    previousClose
+    marketCap
+    volume
+    updatedAt
+  }
+}
+
+query GetPortfolio($userId: UUID!) @auth(level: USER_EMAIL_VERIFIED) {
+  portfolios(where: { userId: { eq: $userId } }) {
+    id
+    symbol
+    shares
+    averageCost
+    totalInvested
+    stockId
+  }
+}
+
+query GetTradeHistory($userId: UUID!) @auth(level: USER_EMAIL_VERIFIED) {
+  trades(
+    where: { userId: { eq: $userId } }
+    orderBy: { executedAt: DESC }
+    limit: 50
+  ) {
+    id
+    symbol
+    type
+    shares
+    price
+    total
+    status
+    executedAt
+  }
+}
+
+query GetPriceHistory($symbol: String!) @auth(level: PUBLIC) {
+  priceHistories(
+    where: { symbol: { eq: $symbol } }
+    orderBy: { timestamp: ASC }
+    limit: 50
+  ) {
+    price
+    timestamp
+  }
+}

@@ -1,0 +1,53 @@
+mutation CreateUser($email: String!, $displayName: String!) @auth(level: PUBLIC) {
+  user_insert(data: { email: $email, displayName: $displayName })
+}
+
+mutation ExecuteTrade(
+  $userId: UUID!
+  $stockId: UUID!
+  $symbol: String!
+  $type: String!
+  $shares: Float!
+  $price: Float!
+  $total: Float!
+) @auth(level: USER_EMAIL_VERIFIED) {
+  trade_insert(
+    data: {
+      userId: $userId
+      stockId: $stockId
+      symbol: $symbol
+      type: $type
+      shares: $shares
+      price: $price
+      total: $total
+    }
+  )
+}
+
+mutation UpdatePortfolio(
+  $userId: UUID!
+  $stockId: UUID!
+  $symbol: String!
+  $shares: Float!
+  $averageCost: Float!
+  $totalInvested: Float!
+) @auth(level: USER_EMAIL_VERIFIED) {
+  portfolio_upsert(
+    data: {
+      userId: $userId
+      stockId: $stockId
+      symbol: $symbol
+      shares: $shares
+      averageCost: $averageCost
+      totalInvested: $totalInvested
+    }
+  )
+}
+
+mutation UpdateUserBalance($id: UUID!, $balance: Float!) @auth(level: USER_EMAIL_VERIFIED) {
+  user_update(id: $id, data: { balance: $balance })
+}
+
+mutation RecordPriceHistory($stockId: UUID!, $symbol: String!, $price: Float!) @auth(level: PUBLIC) {
+  priceHistory_insert(data: { stockId: $stockId, symbol: $symbol, price: $price })
+}

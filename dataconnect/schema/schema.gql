@@ -1,0 +1,51 @@
+type User @table {
+  id: UUID! @default(expr: "uuidV4()")
+  email: String!
+  displayName: String!
+  balance: Float! @default(expr: "1000000.0")
+  createdAt: Date! @default(expr: "request.time")
+}
+
+type Stock @table {
+  id: UUID! @default(expr: "uuidV4()")
+  symbol: String!
+  name: String!
+  sector: String!
+  currentPrice: Float!
+  previousClose: Float!
+  marketCap: Float!
+  volume: Int!
+  updatedAt: Date! @default(expr: "request.time")
+}
+
+type Portfolio @table {
+  id: UUID! @default(expr: "uuidV4()")
+  userId: UUID!
+  stockId: UUID!
+  symbol: String!
+  shares: Float!
+  averageCost: Float!
+  totalInvested: Float!
+  updatedAt: Date! @default(expr: "request.time")
+}
+
+type Trade @table {
+  id: UUID! @default(expr: "uuidV4()")
+  userId: UUID!
+  stockId: UUID!
+  symbol: String!
+  type: String!
+  shares: Float!
+  price: Float!
+  total: Float!
+  status: String! @default(expr: "'completed'")
+  executedAt: Date! @default(expr: "request.time")
+}
+
+type PriceHistory @table {
+  id: UUID! @default(expr: "uuidV4()")
+  stockId: UUID!
+  symbol: String!
+  price: Float!
+  timestamp: Date! @default(expr: "request.time")
+}
